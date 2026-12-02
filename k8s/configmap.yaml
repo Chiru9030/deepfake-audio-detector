@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: deepfake-audio-config
+  namespace: deepfake-audio
+data:
+  HOST: "0.0.0.0"
+  PORT: "8000"
+  DATA_DIR: "/app/data"
+  MAX_UPLOAD_BYTES: "5242880"
+  RATE_LIMIT_RPM: "120"
+  LOG_LEVEL: "INFO"

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deepfake Audio Detector v1.0 | FFT Acoustic Forensics Console</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">DA</div>
+        <div>
+          <div class="title-row">
+            <h1>Deepfake Audio Detector</h1>
+            <span class="badge">FFT SPECTRUM + PITCH JITTER v1.0</span>
+          </div>
+          <p class="subtitle">Radix-2 FFT Acoustic Analyzer • Vocoder Rolloff &amp; ZCR Variance Forensics • SQLite WAL</p>
+        </div>
+      </div>
+
+      <div class="auth-bar">
+        <span id="authStatus" class="pill pill-locked">OPERATOR LOCKED</span>
+        <input id="apiKeyInput" type="password" placeholder="Audio Forensics Key">
+        <button id="authBtn" type="button" class="btn btn-primary">Authenticate</button>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <article class="kpi">
+        <span class="kpi-label">AUDIO SAMPLES AUDITED</span>
+        <strong id="kpiTotal" class="kpi-val accent-cyan">0</strong>
+        <span class="kpi-sub">SHA-256 Chain of Custody</span>
+      </article>
+      <article class="kpi">
+        <span class="kpi-label">SYNTHETIC DEEPFAKES</span>
+        <strong id="kpiFakes" class="kpi-val accent-rose">0</strong>
+        <span class="kpi-sub">Vocoder Artifact Alerts</span>
+      </article>
+      <article class="kpi">
+        <span class="kpi-label">SPECTRAL CENTROID</span>
+        <strong id="kpiCentroid" class="kpi-val accent-emerald">—</strong>
+        <span class="kpi-sub">Hz (+ Frame Jitter σ)</span>
+      </article>
+      <article class="kpi">
+        <span class="kpi-label">LAST PROBABILITY</span>
+        <strong id="kpiProb" class="kpi-val">—</strong>
+        <span class="kpi-sub">Calibrated Classifier %</span>
+      </article>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="labPanel">Acoustic Forensics Lab</button>
+      <button type="button" class="tab" data-tab="historyPanel">Audio Evidence Ledger</button>
+    </nav>
+
+    <main>
+      <section id="labPanel" class="panel active">
+        <div class="card probe-bar">
+          <div class="field">
+            <label for="probeProfile">Diagnostic Acoustic Profile or Upload Real .WAV</label>
+            <div class="controls-row">
+              <select id="probeProfile">
+                <option value="vocoder">Synthetic Neural Vocoder Probe (Over-Smoothed / Low HF)</option>
+                <option value="organic">Organic Human Harmonics Probe (Natural Micro-Vibrato)</option>
+              </select>
+              <button id="runProbeBtn" type="button" class="btn btn-primary">Analyze Probe</button>
+              <label class="btn btn-ghost file-btn">
+                Upload .WAV File
+                <input id="wavUpload" type="file" accept=".wav,audio/wav" class="hidden">
+              </label>
+            </div>
+          </div>
+          <span id="verdictBadge" class="pill">Ready</span>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-head">
+              <h2>24-Band FFT Power Spectrum</h2>
+              <span id="sampleMetaBadge" class="pill">16 kHz PCM</span>
+            </div>
+            <canvas id="spectrumCanvas" width="540" height="230" class="spectrum-canvas"></canvas>
+            <div id="acousticStats" class="stats-grid spacer"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2>Forensic Anomaly Indicators</h2>
+              <span class="pill pill-ready">Pure-Python STFT</span>
+            </div>
+            <div id="signalsList" class="empty-note">Authenticate and click Analyze Probe or upload a PCM `.wav` recording to inspect acoustic forensics.</div>
+          </article>
+        </div>
+      </section>
+
+      <section id="historyPanel" class="panel">
+        <article class="card">
+          <div class="card-head">
+            <h2>Chain-of-Custody Audio Ledger</h2>
+            <button id="refreshBtn" type="button" class="btn btn-ghost">Refresh</button>
+          </div>
+          <div id="historyList" class="empty-note">Authenticate to view archived acoustic analyses.</div>
+        </article>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

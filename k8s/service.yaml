@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: deepfake-audio
+  namespace: deepfake-audio
+spec:
+  selector:
+    app: deepfake-audio
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000
+  type: ClusterIP

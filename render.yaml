@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: deepfake-audio-detector
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: DATA_DIR
+        value: /tmp/audio-data
+      - key: AUDIO_API_KEY
+        generateValue: true
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: LOG_LEVEL
+        value: INFO
